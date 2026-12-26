@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, formatInr } from '../api.js';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 
-const SESSION_KEY = 'kf_admin_api_key';
+const SESSION_KEY = 'nf_admin_api_key';
 
 export default function AdminPanel() {
   const [apiKey, setApiKey] = useState(() => sessionStorage.getItem(SESSION_KEY) || '');

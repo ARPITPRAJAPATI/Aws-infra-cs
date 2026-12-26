@@ -141,7 +141,7 @@ export default function BookingFlow({ appConfig }) {
       key: paymentOrder.keyId,
       amount: paymentOrder.amountPaise,
       currency: paymentOrder.currency,
-      name: 'Kaveri Foundry',
+      name: 'Navya Foundry',
       description: `${pendingBooking.service.code} — ${pendingBooking.service.name}`,
       order_id: paymentOrder.orderId,
       prefill: paymentOrder.prefill,

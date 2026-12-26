@@ -44,7 +44,7 @@ export const PILLARS = [
 export const SERVICES = [
   {
     slug: 'vpc-landing-zone',
-    code: 'KF-01',
+    code: 'NF-01',
     category: 'architecture',
     tierLabel: 'Foundation',
     tone: 'blue',
@@ -63,7 +63,7 @@ export const SERVICES = [
   },
   {
     slug: 'three-tier-ha-rollout',
-    code: 'KF-02',
+    code: 'NF-02',
     category: 'reliability',
     tierLabel: 'Production',
     tone: 'green',
@@ -82,7 +82,7 @@ export const SERVICES = [
   },
   {
     slug: 'cicd-terraform-pipeline',
-    code: 'KF-03',
+    code: 'NF-03',
     category: 'automation',
     tierLabel: 'Automation',
     tone: 'yellow',
@@ -101,7 +101,7 @@ export const SERVICES = [
   },
   {
     slug: 'observability-incident-drill',
-    code: 'KF-04',
+    code: 'NF-04',
     category: 'reliability',
     tierLabel: 'Audit',
     tone: 'red',
@@ -120,7 +120,7 @@ export const SERVICES = [
   },
   {
     slug: 'architecture-review',
-    code: 'KF-05',
+    code: 'NF-05',
     category: 'advisory',
     tierLabel: 'Advisory',
     tone: 'neutral',

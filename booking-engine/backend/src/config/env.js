@@ -72,12 +72,12 @@ export const env = {
     .filter(Boolean),
   agencySiteUrl: process.env.AGENCY_SITE_URL || 'http://localhost:5173',
   publicDir: process.env.PUBLIC_DIR ? path.resolve(process.env.PUBLIC_DIR) : defaultPublicDir,
-  adminApiKey: process.env.ADMIN_API_KEY || (isProduction ? '' : 'kf-local-admin-key'),
+  adminApiKey: process.env.ADMIN_API_KEY || (isProduction ? '' : 'nf-local-admin-key'),
   paymentMode: resolvePaymentMode(),
   razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
   razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
   razorpayWebhookSecret:
-    process.env.RAZORPAY_WEBHOOK_SECRET || (isProduction ? '' : 'kf-local-webhook-secret'),
+    process.env.RAZORPAY_WEBHOOK_SECRET || (isProduction ? '' : 'nf-local-webhook-secret'),
 };
 
 if (isProduction && !env.adminApiKey) {

@@ -24,7 +24,7 @@ function formatService(row) {
 function generateBookingRef() {
   const year = new Date().getFullYear();
   const code = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `KF-${year}-${code}`;
+  return `NF-${year}-${code}`;
 }
 
 export async function listServices() {

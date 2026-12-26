@@ -1,10 +1,10 @@
--- Seed Kaveri Foundry Service Catalog (Idempotent UPSERT on slug)
+-- Seed Navya Foundry Service Catalog (Idempotent UPSERT on slug)
 
 INSERT INTO services (slug, code, name, category, summary, deliverables, duration_label, tier_label, price_paise, is_active, sort_order)
 VALUES
 (
     'vpc-landing-zone',
-    'KF-01',
+    'NF-01',
     'Multi-AZ VPC & Landing Zone',
     'architecture',
     'Isolated AWS network foundation across two availability zones with private app/database subnets, egress control, and least-privilege IAM boundaries.',
@@ -17,7 +17,7 @@ VALUES
 ),
 (
     'three-tier-ha-rollout',
-    'KF-02',
+    'NF-02',
     'Production 3-Tier HA Rollout',
     'reliability',
     'Full deployment of a containerized service behind an Application Load Balancer, Auto Scaling Group, and RDS PostgreSQL with health probes and backup policy.',
@@ -30,7 +30,7 @@ VALUES
 ),
 (
     'cicd-terraform-pipeline',
-    'KF-03',
+    'NF-03',
     'CI/CD & Terraform Automation',
     'automation',
     'Keyless deployment pipelines using GitHub OIDC federation, remote Terraform state locking, automated image publishing, and SSM zero-SSH rollouts.',
@@ -43,7 +43,7 @@ VALUES
 ),
 (
     'observability-incident-drill',
-    'KF-04',
+    'NF-04',
     'Observability & Recovery Audit',
     'reliability',
     'CloudWatch instrumentation for memory, disk, and structured JSON application logs alongside actionable alarms, SNS routing, and chaos-drill validation.',
@@ -56,7 +56,7 @@ VALUES
 ),
 (
     'architecture-review',
-    'KF-05',
+    'NF-05',
     'Cloud Architecture & FinOps Review',
     'advisory',
     'Focused engineering review of an existing AWS environment covering network blast radius, RDS sizing, NAT/endpoint egress costs, and security posture.',

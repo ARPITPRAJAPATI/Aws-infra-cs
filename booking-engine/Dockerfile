@@ -1,4 +1,4 @@
-# Multi-stage build for Kaveri Foundry Booking Engine
+# Multi-stage build for Navya Foundry Booking Engine
 # Single container serves built React frontend (dist/) + Express /api/* endpoints.
 
 # Stage 1: Build React frontend

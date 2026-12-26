@@ -1,4 +1,4 @@
-# Kaveri Foundry — Cloud-Native Service Agency Platform
+# Navya Foundry — Cloud-Native Service Agency Platform
 
 Infrastructure-first AWS platform split into two independent applications:
 

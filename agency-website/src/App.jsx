@@ -29,7 +29,7 @@ export default function App() {
         <div className="container header-inner">
           <a href="#top" className="brand">
             <BrandMark size={18} />
-            <span>Kaveri Foundry</span>
+            <span>Navya Foundry</span>
           </a>
 
           <nav className="nav-links" aria-label="Primary navigation">
@@ -59,7 +59,7 @@ export default function App() {
                 Cloud infrastructure built to <em>isolate failures</em> and pass production audits.
               </h1>
               <p className="hero-lead">
-                Kaveri Foundry designs Multi-AZ AWS networks, hardened container deployments,
+                Navya Foundry designs Multi-AZ AWS networks, hardened container deployments,
                 keyless CI/CD pipelines, and modular Terraform foundations for engineering teams
                 operating in India and globally.
               </p>
@@ -298,8 +298,8 @@ export default function App() {
                   <p>
                     Booking records start in PENDING state until payment confirmation passes HMAC
                     signature verification. For custom multi-account scopes, write to{' '}
-                    <a href="mailto:hello@kaverifoundry.in" className="mono" style={{ color: '#181817' }}>
-                      hello@kaverifoundry.in
+                    <a href="mailto:hello@navyafoundry.in" className="mono" style={{ color: '#181817' }}>
+                      hello@navyafoundry.in
                     </a>
                     .
                   </p>
@@ -309,7 +309,7 @@ export default function App() {
                     <span>Book Now</span>
                     <ArrowUpRight size={15} />
                   </a>
-                  <a href="mailto:hello@kaverifoundry.in" className="btn-secondary">
+                  <a href="mailto:hello@navyafoundry.in" className="btn-secondary">
                     Email engineering desk
                   </a>
                 </div>
@@ -325,7 +325,7 @@ export default function App() {
             <div>
               <div className="brand">
                 <BrandMark size={17} />
-                <span>Kaveri Foundry</span>
+                <span>Navya Foundry</span>
               </div>
               <p className="footer-note">
                 Cloud infrastructure, network isolation, Terraform automation, and incident
@@ -348,14 +348,14 @@ export default function App() {
                 <ul>
                   <li><a href={BOOKING_URL}>Booking Engine</a></li>
                   <li><a href={`${BOOKING_URL}/admin`}>Admin Console</a></li>
-                  <li><a href="mailto:hello@kaverifoundry.in">hello@kaverifoundry.in</a></li>
+                  <li><a href="mailto:hello@navyafoundry.in">hello@navyafoundry.in</a></li>
                 </ul>
               </div>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <span>Kaveri Foundry · Static tier (S3 + CloudFront ready)</span>
+            <span>Navya Foundry · Static tier (S3 + CloudFront ready)</span>
             <span>Bengaluru / Noida · Primary region ap-south-1</span>
           </div>
         </div>

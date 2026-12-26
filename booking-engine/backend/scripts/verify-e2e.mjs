@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
-const WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || 'kf-local-webhook-secret';
-const ADMIN_API_KEY = process.env.ADMIN_API_KEY || 'kf-local-admin-key';
+const WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || 'nf-local-webhook-secret';
+const ADMIN_API_KEY = process.env.ADMIN_API_KEY || 'nf-local-admin-key';
 
 function sign(rawBody) {
   return crypto.createHmac('sha256', WEBHOOK_SECRET).update(rawBody).digest('hex');

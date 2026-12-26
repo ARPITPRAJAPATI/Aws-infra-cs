@@ -4,7 +4,7 @@ import { env } from '../config/env.js';
 export function getLiveness(_req, res) {
   res.status(200).json({
     status: 'ok',
-    service: 'kaveri-booking-engine',
+    service: 'navya-booking-engine',
     version: env.appVersion,
     uptimeSec: Math.floor(process.uptime()),
   });

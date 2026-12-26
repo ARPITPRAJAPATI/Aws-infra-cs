@@ -25,7 +25,7 @@ function Shell() {
         <div className="container header-inner">
           <Link to="/" className="brand">
             <BrandMark />
-            <span>Kaveri Foundry</span>
+            <span>Navya Foundry</span>
             <span className="brand-sep">/</span>
             <span className="brand-sub mono">booking</span>
           </Link>

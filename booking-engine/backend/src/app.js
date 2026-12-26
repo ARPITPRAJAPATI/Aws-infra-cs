@@ -88,7 +88,7 @@ export function createApp() {
   } else {
     app.get('/', (_req, res) => {
       res.status(200).json({
-        service: 'kaveri-booking-engine',
+        service: 'navya-booking-engine',
         note: 'Frontend dist/ not built yet. Run booking-engine/frontend build or start via Docker.',
       });
     });

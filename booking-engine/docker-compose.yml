@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: kf-booking-postgres
+    container_name: nf-booking-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-agency_booking}
@@ -21,7 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: kf-booking-app
+    container_name: nf-booking-app
     restart: unless-stopped
     depends_on:
       db:
@@ -34,11 +34,11 @@ services:
       DB_SSL: "false"
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
       AGENCY_SITE_URL: ${AGENCY_SITE_URL:-http://localhost:5173}
-      ADMIN_API_KEY: ${ADMIN_API_KEY:-kf-local-admin-key}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-nf-local-admin-key}
       PAYMENT_MODE: ${PAYMENT_MODE:-mock}
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
       RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
-      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-kf-local-webhook-secret}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-nf-local-webhook-secret}
     ports:
       - "127.0.0.1:3000:3000"
 

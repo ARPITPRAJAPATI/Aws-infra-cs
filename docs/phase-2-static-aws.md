@@ -9,7 +9,7 @@
 ## Step 1 — Create Private S3 Bucket (`ap-south-1`)
 
 1. Open **AWS Console → S3 → Create bucket** (Region: `ap-south-1` Mumbai).
-2. Bucket name: globally unique, e.g. `kaveri-foundry-static-<your-unique-suffix>`.
+2. Bucket name: globally unique, e.g. `navya-foundry-static-<your-unique-suffix>`.
 3. **Block all public access:** Keep **ON** (all 4 checkboxes checked).
 4. **Bucket Versioning:** Enable (allows instant rollback of a bad static deploy).
 5. **Default encryption:** SSE-S3 enabled (default).
@@ -83,7 +83,7 @@ Zero long-lived `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` stored in GitHub.
 4. Audience: `sts.amazonaws.com`
 5. Click **Add provider**.
 
-### 5b. Create Deploy Role (`kf-github-static-deploy-role`)
+### 5b. Create Deploy Role (`nf-github-static-deploy-role`)
 1. **IAM → Roles → Create role → Web identity**.
 2. Select Identity provider `token.actions.githubusercontent.com`, Audience `sts.amazonaws.com`, Organization `ARPITPRAJAPATI`, Repository `Aws-infra-cs`, Branch `main`.
 3. After creation, verify the **Trust policy** matches:
@@ -109,7 +109,7 @@ Zero long-lived `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` stored in GitHub.
 }
 ```
 
-4. Attach an inline **Permissions policy** (`kf-static-deploy-policy`) — strictly scoped to ONE bucket and ONE CloudFront distribution:
+4. Attach an inline **Permissions policy** (`nf-static-deploy-policy`) — strictly scoped to ONE bucket and ONE CloudFront distribution:
 
 ```json
 {
@@ -143,9 +143,9 @@ Go to **GitHub repo → Settings → Secrets and variables → Actions → Varia
 | Variable | Example Value |
 | :--- | :--- |
 | `AWS_REGION` | `ap-south-1` |
-| `S3_STATIC_BUCKET` | `kaveri-foundry-static-xxxx` |
+| `S3_STATIC_BUCKET` | `navya-foundry-static-xxxx` |
 | `CLOUDFRONT_DISTRIBUTION_ID` | `E1234567890ABC` |
-| `AWS_STATIC_ROLE_ARN` | `arn:aws:iam::<ACCOUNT_ID>:role/kf-github-static-deploy-role` |
+| `AWS_STATIC_ROLE_ARN` | `arn:aws:iam::<ACCOUNT_ID>:role/nf-github-static-deploy-role` |
 | `VITE_BOOKING_URL` | `https://book.yourdomain.com` *(or `http://localhost:3000` until Phase 4)* |
 
 Push to `main` (or trigger **Actions → Deploy Agency Website → Run workflow**).

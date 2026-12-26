@@ -1,4 +1,4 @@
--- Kaveri Foundry Booking Engine — Initial Schema
+-- Navya Foundry Booking Engine — Initial Schema
 -- Designed for idempotent execution on fresh local PostgreSQL 16 or Amazon RDS.
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
