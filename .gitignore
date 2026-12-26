@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds
+dist/
+build/
+coverage/
+
+# Environment & secrets (NEVER commit real values)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.tfvars
+!*.tfvars.example
+
+# Terraform local state
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
