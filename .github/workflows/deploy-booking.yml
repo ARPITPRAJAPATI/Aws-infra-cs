@@ -27,6 +27,7 @@ jobs:
       RDS_ENDPOINT: ${{ vars.RDS_ENDPOINT }}
       ROLE_ARN: ${{ vars.AWS_BOOKING_ROLE_ARN }}
       FORCE_HTTPS_CSP: ${{ vars.FORCE_HTTPS_CSP || 'false' }}
+      PAYMENT_MODE: ${{ vars.PAYMENT_MODE || 'razorpay' }}
 
     steps:
       - name: Checkout repository
@@ -82,6 +83,12 @@ jobs:
             DB_PASS="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/db-password --with-decryption --query Parameter.Value --output text)"
             ADMIN_KEY="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/admin-api-key --with-decryption --query Parameter.Value --output text)"
             HOOK_KEY="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/razorpay-webhook-secret --with-decryption --query Parameter.Value --output text)"
+            RZP_EXTRA=()
+            if [ "$PAYMENT_MODE" = "razorpay" ]; then
+              RZP_KEY_ID="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/razorpay-key-id --with-decryption --query Parameter.Value --output text)"
+              RZP_KEY_SECRET="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/razorpay-key-secret --with-decryption --query Parameter.Value --output text)"
+              RZP_EXTRA=(-e "RAZORPAY_KEY_ID=$RZP_KEY_ID" -e "RAZORPAY_KEY_SECRET=$RZP_KEY_SECRET")
+            fi
             aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
             docker pull "$IMAGE"
             docker rm -f nf-booking-app || true
@@ -97,8 +104,9 @@ jobs:
               -e DB_SSL=true \
               -e DB_SSL_CA_PATH=/certs/rds-global-bundle.pem \
               -e ADMIN_API_KEY="$ADMIN_KEY" \
-              -e PAYMENT_MODE=mock \
+              -e PAYMENT_MODE="$PAYMENT_MODE" \
               -e RAZORPAY_WEBHOOK_SECRET="$HOOK_KEY" \
+              "${RZP_EXTRA[@]}" \
               "$IMAGE"
             for i in $(seq 1 15); do curl -fsS http://127.0.0.1:3000/health >/dev/null && break; sleep 2; done
             curl -fsS http://127.0.0.1:3000/health
@@ -125,6 +133,7 @@ jobs:
             --arg image "${REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}" \
             --arg rds "$RDS_ENDPOINT" \
             --arg force_https "$FORCE_HTTPS_CSP" \
+            --arg payment_mode "$PAYMENT_MODE" \
             --arg script "$DEPLOY_SCRIPT" \
             '{commands: [
               ("export REGION=" + ($region | @sh)),
@@ -132,6 +141,7 @@ jobs:
               ("export IMAGE=" + ($image | @sh)),
               ("export RDS_ENDPOINT=" + ($rds | @sh)),
               ("export FORCE_HTTPS_CSP=" + ($force_https | @sh)),
+              ("export PAYMENT_MODE=" + ($payment_mode | @sh)),
               $script
             ]}')
 
