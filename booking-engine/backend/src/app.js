@@ -18,6 +18,8 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
+  const forceHttpsCsp = (process.env.FORCE_HTTPS_CSP || 'false').toLowerCase() === 'true';
+
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -29,6 +31,7 @@ export function createApp() {
           imgSrc: ["'self'", 'data:'],
           frameSrc: ["'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com'],
           connectSrc: ["'self'", 'https://api.razorpay.com', 'https://lumberjack.razorpay.com'],
+          upgradeInsecureRequests: forceHttpsCsp ? [] : null,
         },
       },
     })
