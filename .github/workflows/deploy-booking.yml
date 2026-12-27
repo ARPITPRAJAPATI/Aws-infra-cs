@@ -83,11 +83,11 @@ jobs:
             DB_PASS="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/db-password --with-decryption --query Parameter.Value --output text)"
             ADMIN_KEY="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/admin-api-key --with-decryption --query Parameter.Value --output text)"
             HOOK_KEY="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/razorpay-webhook-secret --with-decryption --query Parameter.Value --output text)"
-            RZP_EXTRA=()
+            RZP_KEY_ID=""
+            RZP_KEY_SECRET=""
             if [ "$PAYMENT_MODE" = "razorpay" ]; then
               RZP_KEY_ID="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/razorpay-key-id --with-decryption --query Parameter.Value --output text)"
               RZP_KEY_SECRET="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/razorpay-key-secret --with-decryption --query Parameter.Value --output text)"
-              RZP_EXTRA=(-e "RAZORPAY_KEY_ID=$RZP_KEY_ID" -e "RAZORPAY_KEY_SECRET=$RZP_KEY_SECRET")
             fi
             aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
             docker pull "$IMAGE"
@@ -106,7 +106,8 @@ jobs:
               -e ADMIN_API_KEY="$ADMIN_KEY" \
               -e PAYMENT_MODE="$PAYMENT_MODE" \
               -e RAZORPAY_WEBHOOK_SECRET="$HOOK_KEY" \
-              "${RZP_EXTRA[@]}" \
+              -e RAZORPAY_KEY_ID="$RZP_KEY_ID" \
+              -e RAZORPAY_KEY_SECRET="$RZP_KEY_SECRET" \
               "$IMAGE"
             for i in $(seq 1 15); do curl -fsS http://127.0.0.1:3000/health >/dev/null && break; sleep 2; done
             curl -fsS http://127.0.0.1:3000/health
