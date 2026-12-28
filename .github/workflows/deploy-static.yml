@@ -1,11 +1,8 @@
 name: Deploy Agency Website (S3 + CloudFront)
 
+# Manual trigger only until AWS lifts CloudFront verification hold.
+# Active static deploys are handled automatically by AWS Amplify.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'agency-website/**'
-      - '.github/workflows/deploy-static.yml'
   workflow_dispatch:
 
 permissions:
