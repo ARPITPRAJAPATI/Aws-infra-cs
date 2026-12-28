@@ -28,6 +28,7 @@ jobs:
       ROLE_ARN: ${{ vars.AWS_BOOKING_ROLE_ARN }}
       FORCE_HTTPS_CSP: ${{ vars.FORCE_HTTPS_CSP || 'true' }}
       PAYMENT_MODE: ${{ vars.PAYMENT_MODE || 'razorpay' }}
+      AGENCY_SITE_URL: ${{ vars.AGENCY_SITE_URL || 'https://navya-foundry.ashu-works.tech' }}
 
     steps:
       - name: Checkout repository
@@ -100,6 +101,8 @@ jobs:
               -e NODE_ENV=production \
               -e PORT=3000 \
               -e FORCE_HTTPS_CSP="$FORCE_HTTPS_CSP" \
+              -e AGENCY_SITE_URL="$AGENCY_SITE_URL" \
+              -e CORS_ORIGINS="${AGENCY_SITE_URL},https://book.ashu-works.tech" \
               -e DATABASE_URL="postgresql://postgres:${DB_PASS}@${RDS_ENDPOINT}:5432/agency_booking" \
               -e DB_SSL=true \
               -e DB_SSL_CA_PATH=/certs/rds-global-bundle.pem \
@@ -135,6 +138,7 @@ jobs:
             --arg rds "$RDS_ENDPOINT" \
             --arg force_https "$FORCE_HTTPS_CSP" \
             --arg payment_mode "$PAYMENT_MODE" \
+            --arg agency_url "$AGENCY_SITE_URL" \
             --arg script "$DEPLOY_SCRIPT" \
             '{commands: [
               ("export REGION=" + ($region | @sh)),
@@ -143,6 +147,7 @@ jobs:
               ("export RDS_ENDPOINT=" + ($rds | @sh)),
               ("export FORCE_HTTPS_CSP=" + ($force_https | @sh)),
               ("export PAYMENT_MODE=" + ($payment_mode | @sh)),
+              ("export AGENCY_SITE_URL=" + ($agency_url | @sh)),
               $script
             ]}')
 
