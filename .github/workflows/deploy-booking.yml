@@ -26,7 +26,7 @@ jobs:
       ASG_NAME: ${{ vars.ASG_NAME || 'nf-asg-booking' }}
       RDS_ENDPOINT: ${{ vars.RDS_ENDPOINT }}
       ROLE_ARN: ${{ vars.AWS_BOOKING_ROLE_ARN }}
-      FORCE_HTTPS_CSP: ${{ vars.FORCE_HTTPS_CSP || 'false' }}
+      FORCE_HTTPS_CSP: ${{ vars.FORCE_HTTPS_CSP || 'true' }}
       PAYMENT_MODE: ${{ vars.PAYMENT_MODE || 'razorpay' }}
 
     steps:
