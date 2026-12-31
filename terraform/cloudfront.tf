@@ -14,8 +14,9 @@ resource "aws_cloudfront_origin_access_control" "static" {
   signing_protocol                  = "sigv4"
 }
 
-# --- 2. CloudFront Distribution (tests account unlock on *.cloudfront.net first!) ---
+# --- 2. CloudFront Distribution (custom domain + us-east-1 ACM cert) ---
 resource "aws_cloudfront_distribution" "static" {
+  aliases             = [var.agency_subdomain]
   count               = var.enable_cloudfront ? 1 : 0
   enabled             = true
   is_ipv6_enabled     = true
@@ -58,10 +59,10 @@ resource "aws_cloudfront_distribution" "static" {
     }
   }
 
-  # Day-1: default *.cloudfront.net cert (no clash with Amplify!)
-  # After removing domain from Amplify, swap to aliases + ACM us-east-1 cert.
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate_validation.cloudfront[0].certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 
   tags = { Name = "nf-static-cdn" }
@@ -87,4 +88,19 @@ resource "aws_s3_bucket_policy" "static_oac" {
       }
     }]
   })
+}
+
+# --- 4. Route 53 Alias Record: navya-foundry.ashu-works.tech -> CloudFront ---
+resource "aws_route53_record" "agency_cdn" {
+  count           = var.enable_cloudfront ? 1 : 0
+  allow_overwrite = true
+  zone_id         = data.aws_route53_zone.main.zone_id
+  name            = var.agency_subdomain
+  type            = "A"
+
+  alias {
+    name                   = aws_cloudfront_distribution.static[0].domain_name
+    zone_id                = aws_cloudfront_distribution.static[0].hosted_zone_id
+    evaluate_target_health = false
+  }
 }

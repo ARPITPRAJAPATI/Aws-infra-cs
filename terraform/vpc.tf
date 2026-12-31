@@ -1,11 +1,11 @@
-# --- Custom VPC (10.0.0.0/16) ---
+#--- Custom VPC (10.0.0.0/16) ---
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
-
+  
   tags = { Name = "nf-vpc" }
-}
+} 
 
 # --- Internet Gateway (Public subnets ke liye) ---
 resource "aws_internet_gateway" "main" {
