@@ -80,7 +80,7 @@ jobs:
           REGISTRY: ${{ steps.ecr-login.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
           DEPLOY_SCRIPT: |
-            set -euo pipefail
+            set -eu
             DB_PASS="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/db-password --with-decryption --query Parameter.Value --output text)"
             ADMIN_KEY="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/admin-api-key --with-decryption --query Parameter.Value --output text)"
             HOOK_KEY="$(aws ssm get-parameter --region "$REGION" --name /navya-foundry/prod/razorpay-webhook-secret --with-decryption --query Parameter.Value --output text)"
