@@ -21,7 +21,7 @@ jobs:
     name: Build, Push ECR & Deploy via SSM
     runs-on: ubuntu-latest
     env:
-      AWS_REGION: ${{ vars.BOOKING_AWS_REGION || 'us-east-1' }}
+      AWS_REGION: ${{ vars.BOOKING_AWS_REGION || 'ap-south-1' }}
       ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY || 'navya-booking-engine' }}
       ASG_NAME: ${{ vars.ASG_NAME || 'nf-asg-booking' }}
       RDS_ENDPOINT: ${{ vars.RDS_ENDPOINT }}
