@@ -117,3 +117,7 @@ npm run dev
 
 - [docs/project-steps.md](docs/project-steps.md) — End-to-end architecture build steps, Terraform summary, and diagnosed production bugs.
 - [docs/step-by-step-progress.md](docs/step-by-step-progress.md) — Phased execution tracker and interview quick notes.
+
+## Author
+
+- **Arpit Kumar Prajapati** — [@ARPITPRAJAPATI](https://github.com/ARPITPRAJAPATI)
