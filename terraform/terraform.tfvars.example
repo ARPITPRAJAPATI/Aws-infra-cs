@@ -1,0 +1,14 @@
+# Copy this file to terraform.tfvars and fill in real values.
+# NEVER commit terraform.tfvars (it is gitignored).
+
+alert_email             = "you@example.com"
+db_password             = "REPLACE_WITH_STRONG_PASSWORD"
+admin_api_key           = "REPLACE_WITH_ADMIN_API_KEY"
+razorpay_webhook_secret = "REPLACE_WITH_WEBHOOK_SECRET"
+razorpay_key_id         = "rzp_test_REPLACE_ME"
+razorpay_key_secret     = "REPLACE_WITH_RAZORPAY_SECRET"
+
+# Optional overrides (defaults are defined in variables.tf):
+# aws_region         = "ap-south-1"
+# enable_cloudfront  = true
+# static_bucket_name = "navya-foundry-static-arpit01"
